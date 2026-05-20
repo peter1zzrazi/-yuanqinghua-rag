@@ -2,6 +2,10 @@
 
 import os
 import json
+
+# Persist HuggingFace model cache across container restarts
+os.environ["HF_HOME"] = os.path.join(os.path.dirname(__file__), "model_cache")
+
 import chromadb
 import httpx
 from chromadb.utils import embedding_functions
